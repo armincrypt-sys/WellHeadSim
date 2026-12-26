@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=6,user-scalable=yes">
+<title>شبیه‌ساز ولهد و کریسمس‌تری — نسخه شرکتی</title>
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+<header id="topbar">
+  <div class="brand"><span class="dot"></span><b>WH‑SIM</b><small>API 6A 5K · آموزش تعاملی</small></div>
+  <label class="sel">حالت <select id="mode"><option value="free">آزاد</option><option value="startup">راه‌اندازی</option><option value="shutin">بستن چاه</option></select></label>
+  <label class="sel">خطا <select id="fault"><option value="none">هیچ</option><option value="a-scp">SCP حلقه A</option><option value="b-scp">SCP حلقه B</option><option value="swab-leak">نشتی Swab</option></select></label>
+  <div class="sp"></div>
+  <button id="mute" class="chip" title="صدا">🔊 صدا</button>
+  <button id="exportSvg" class="chip">⬇ SVG</button>
+  <button id="exportJson" class="chip">⬇ JSON</button>
+  <button id="resetAll" class="chip warn">Reset</button>
+  <button id="esd" class="chip danger">ESD</button>
+</header>
+<div id="msg"></div>
+
+<main id="main">
+  <section id="stage-wrap">
+    <div id="stage"></div>
+    <div id="fallback" hidden>
+      <p>فایل SVG بارگیری نشد. اگر آفلاین هستید، فایل <code>assets/tree-api6a5k.svg</code> را انتخاب کنید:</p>
+      <input type="file" id="svgPick" accept=".svg,image/svg+xml">
+    </div>
+    <div id="zoomctl"><button id="zin">+</button><button id="zout">−</button><button id="zhome">⌂</button></div>
+    <div id="zlevel">100%</div>
+    <div id="popup" hidden>
+      <button class="x" id="popX">×</button>
+      <h3 id="popT"></h3><div class="en" id="popE"></div>
+      <span class="st" id="popS"></span>
+      <p id="popB"></p>
+      <a id="popMore">📄 مکانیزم، عکس‌های کارگاهی، ویدیو و مشخصات ←</a>
+    </div>
+  </section>
+
+  <aside id="dock">
+    <h4>کنترل زنده</h4>
+    <div class="tool"><label>چوک <b id="chokeV">0/64</b></label><input type="range" id="choke" min="0" max="64" value="0"></div>
+    <div class="tool"><label>سرعت جریان <b id="speedV">1.0×</b></label><input type="range" id="speed" min="0.2" max="3" step="0.1" value="1"></div>
+    <div class="tool"><label>چگالی ذرات <b id="densV">100%</b></label><input type="range" id="dens" min="0" max="200" value="100"></div>
+    <div class="tool"><label>زوم <b id="zoomV">100%</b></label><input type="range" id="zoom" min="40" max="600" value="100"></div>
+    <div class="tool toggles">
+      <label><input type="checkbox" id="tLabels" checked> برچسب‌ها</label>
+      <label><input type="checkbox" id="tSection" checked> حلقه‌ها</label>
+      <label><input type="checkbox" id="tLub"> لوبریکیتور</label>
+      <label><input type="checkbox" id="tGlow" checked> درخشش جریان</label>
+    </div>
+    <h4>شیرها</h4>
+    <div id="valves"></div>
+    <h4>وضعیت</h4>
+    <div id="pressures"></div>
+    <div id="annun"></div>
+  </aside>
+</main>
+
+<div id="modalBg" hidden>
+  <div id="modal">
+    <div id="mHead"><div><h2 id="mT"></h2><div class="sub" id="mE"></div></div><button class="x" id="mX">×</button></div>
+    <nav id="tabs"></nav>
+    <div id="mBody"></div>
+  </div>
+</div>
+
+<script src="js/core.js"></script>
+<script src="js/tree-api6a5k.js"></script>
+<script src="js/parts/base.js"></script>
+<script src="js/parts/swab.js"></script>
+<script>WH.init('api6a5k');</script>
+</body>
+</html>
